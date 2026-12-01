@@ -10,47 +10,56 @@
     --ok:#16a34a; --bad:#dc2626; --accent:#2563eb;
     --f0:#f472b6; --f1:#fb923c; --f2:#facc15; --f3:#4ade80;
     --f4:#38bdf8; --f5:#a78bfa; --f6:#f87171; --f7:#818cf8; --f8:#2dd4bf;
-    --u: clamp(26px, calc((min(100vw, 1180px) - 90px) / 17), 66px); /* 1 đơn vị phím */
+    /* Tự động tính toán kích thước phím trừ đi chiều rộng sidebar (260px) trên màn hình lớn */
+    --u: clamp(18px, calc((min(100vw, 1340px) - 310px) / 16.5), 58px);
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
-  header h1{font-size:19px;margin:0}
-  header .who{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
-  header .who b{color:var(--ink);font-size:16px}
-  main{max-width:1180px;margin:0 auto;padding:12px 16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+  header h1{font-size:clamp(16px, 3vw, 18px);margin:0}
+  header .who{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+  header .who b{color:var(--ink);font-size:14px}
 
-  /* Chọn bài: hàng nút nhỏ */
-  .lesson-bar{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:6px;align-items:center;margin-bottom:10px}
-  .lgroup{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-  .lgroup .gname{font-size:11px;color:var(--muted);flex:none;writing-mode:horizontal-tb;max-width:44px;line-height:1.15;text-align:right}
-  .pill{min-width:36px!important;height:36px!important;font-size:13px!important}
-  .start{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:20px}
-  .start-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 30px;text-align:center;width:100%;max-width:420px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
-  .start-card .logo{font-size:64px;line-height:1}
-  .start-card h2{font-size:26px;margin:10px 0 4px}
-  .start-card p{color:var(--muted);margin:0 0 20px}
-  .start-card label{display:block;text-align:left;font-weight:600;margin-bottom:6px}
-  .start-card input{width:100%;font-size:22px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;outline:none;text-align:center}
-  .start-card input:focus{border-color:var(--accent)}
-  .start-card input.err{border-color:var(--bad);animation:shake .3s}
-  .go{margin-top:16px;width:100%;font-size:26px;font-weight:800;letter-spacing:2px;padding:14px;border:0;border-radius:14px;cursor:pointer;color:#fff;
-      background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 6px 0 #15803d;transition:transform .08s}
-  .go:active{transform:translateY(4px);box-shadow:0 2px 0 #15803d}
-  .hidden{display:none!important}
-  .lesson-bar .lbl{font-size:13px;color:var(--muted);margin-right:4px}
-  .pill{border:2px solid var(--line);background:#fff;border-radius:10px;min-width:42px;height:42px;padding:0 6px;cursor:pointer;font:inherit;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-  .pill small{font-size:9px;letter-spacing:-1px;margin-top:3px;color:#f59e0b;font-weight:400}
-  .pill:hover{border-color:var(--accent)}
+  /* Bố cục 2 cột: Bài học bên trái, Khu vực gõ bên phải sát trên cùng */
+  main{max-width:1340px;margin:0 auto;padding:10px 14px;display:grid;grid-template-columns:255px 1fr;gap:12px;align-items:start}
+  .sidebar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;position:sticky;top:10px;max-height:calc(100vh - 64px);overflow-y:auto}
+  .sidebar-title{font-size:13px;font-weight:700;color:var(--ink);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px}
+  .workspace{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+
+  /* Danh sách bài học cột trái */
+  .lgroup{margin-bottom:10px}
+  .lgroup:last-child{margin-bottom:0}
+  .lgroup .gname{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);margin-bottom:5px}
+  .lgroup .pills{display:grid;grid-template-columns:repeat(5, 1fr);gap:4px}
+  .pill{border:1.5px solid var(--line);background:#fff;border-radius:8px;height:34px;padding:0 2px;cursor:pointer;font:inherit;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:all .1s}
+  .pill small{font-size:8px;letter-spacing:-1px;margin-top:2px;color:#f59e0b;font-weight:400}
+  .pill:hover{border-color:var(--accent);background:#eff6ff}
   .pill.active{border-color:var(--accent);background:var(--accent);color:#fff}
   .pill.active small{color:#fde68a}
-  .lesson-name{font-size:14px;margin-left:6px;color:var(--ink)}
-  .lesson-name span{color:var(--muted)}
 
-  .stats{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
-  .stats b{color:var(--ink);font-size:17px}
-  .text{font-family:ui-monospace,Consolas,monospace;font-size:34px;line-height:1.5;letter-spacing:2px;padding:10px 14px;background:#fafafa;border-radius:10px;min-height:66px;word-break:break-all;outline:none}
+  /* Màn hình bắt đầu */
+  .start{min-height:calc(100vh - 50px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .start-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px 24px;text-align:center;width:100%;max-width:400px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+  .start-card .logo{font-size:56px;line-height:1}
+  .start-card h2{font-size:24px;margin:10px 0 4px}
+  .start-card p{color:var(--muted);margin:0 0 18px;font-size:14px}
+  .start-card label{display:block;text-align:left;font-weight:600;margin-bottom:6px;font-size:14px}
+  .start-card input{width:100%;font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;outline:none;text-align:center}
+  .start-card input:focus{border-color:var(--accent)}
+  .start-card input.err{border-color:var(--bad);animation:shake .3s}
+  .go{margin-top:16px;width:100%;font-size:22px;font-weight:800;letter-spacing:1.5px;padding:12px;border:0;border-radius:14px;cursor:pointer;color:#fff;
+      background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 5px 0 #15803d;transition:transform .08s}
+  .go:active{transform:translateY(3px);box-shadow:0 2px 0 #15803d}
+  .hidden{display:none!important}
+
+  /* Khu vực gõ chữ (đẩy lên sát trên) */
+  .top-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .lesson-name{font-size:15px;color:var(--ink)}
+  .lesson-name span{color:var(--muted);font-size:13px}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .stats b{color:var(--ink);font-size:15px}
+  .text{font-family:ui-monospace,Consolas,monospace;font-size:clamp(22px, 3.2vw, 30px);line-height:1.4;letter-spacing:2px;padding:10px 14px;background:#fafafa;border:1px solid #f0f0f0;border-radius:10px;min-height:56px;word-break:break-word;outline:none}
   .text .c{padding:0 1px;border-radius:4px}
   .text .done{color:var(--ok)}
   .text .wrongdone{color:var(--bad)}
@@ -59,53 +68,54 @@
   .text .todo{color:#9ca3af}
   @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
   .bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
-  .hint{font-size:16px;min-height:26px}
+  .hint{font-size:clamp(13px, 2vw, 15px);min-height:24px}
   .hint b{padding:2px 8px;border-radius:6px;color:#111}
-  button.btn{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;background:var(--accent);color:#fff}
+  button.btn{border:0;border-radius:9px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
   button.btn.ghost{background:#eef0f3;color:var(--ink)}
 
-  /* Bàn phím lớn */
-  .kbwrap{display:flex;justify-content:center;overflow-x:auto;padding:6px 0}
-  .kb{display:flex;flex-direction:column;gap:calc(var(--u)*.1);user-select:none;padding:calc(var(--u)*.18);background:#e9edf3;border-radius:16px;box-shadow:inset 0 2px 6px rgba(0,0,0,.08)}
+  /* Bàn phím */
+  .kbwrap{display:flex;justify-content:center;width:100%}
+  .kb{display:flex;flex-direction:column;gap:calc(var(--u)*.1);user-select:none;padding:calc(var(--u)*.15);background:#e9edf3;border-radius:calc(var(--u)*.24);box-shadow:inset 0 2px 5px rgba(0,0,0,.07)}
   .kr{display:flex;gap:calc(var(--u)*.1)}
-  .k{height:var(--u);border-radius:calc(var(--u)*.16);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*.34);position:relative;
-     background:#fff;border-bottom:4px solid rgba(0,0,0,.18);box-shadow:0 1px 2px rgba(0,0,0,.1);transition:transform .08s}
-  .k .bar{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*.12);border-radius:calc(var(--u)*.16) calc(var(--u)*.16) 0 0}
-  .k.fn{background:#d8dee8;color:#4b5563;font-size:calc(var(--u)*.22);font-weight:600}
-  .k.home::after{content:"";position:absolute;bottom:calc(var(--u)*.14);width:calc(var(--u)*.24);height:3px;border-radius:2px;background:rgba(0,0,0,.5)}
-  .k.target{transform:translateY(-3px) scale(1.06);z-index:2;outline:4px solid var(--ink);outline-offset:2px;animation:pulse 1s infinite}
+  .k{height:var(--u);border-radius:calc(var(--u)*.15);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*.34);position:relative;
+     background:#fff;border-bottom:calc(var(--u)*.06) solid rgba(0,0,0,.16);box-shadow:0 1px 2px rgba(0,0,0,.08);transition:transform .08s}
+  .k .bar{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*.12);border-radius:calc(var(--u)*.15) calc(var(--u)*.15) 0 0}
+  .k.fn{background:#d8dee8;color:#4b5563;font-size:calc(var(--u)*.21);font-weight:600}
+  .k.home::after{content:"";position:absolute;bottom:calc(var(--u)*.13);width:calc(var(--u)*.24);height:2.5px;border-radius:2px;background:rgba(0,0,0,.45)}
+  .k.target{transform:translateY(-2px) scale(1.06);z-index:2;outline:3px solid var(--ink);outline-offset:1px;animation:pulse 1s infinite}
   .k.press{transform:translateY(2px);border-bottom-width:1px}
   .k.dim{opacity:.38}
   @keyframes pulse{50%{outline-color:var(--accent)}}
 
-  /* Bàn tay */
-  .hands{display:flex;justify-content:center;margin-top:4px}
-  .hands svg{width:100%;max-width:820px;height:auto}
-  .fw{transition:transform .2s ease, filter .2s, opacity .2s;transform-box:fill-box;transform-origin:center bottom}
-  .hands svg.focus .fw:not(.on){filter:saturate(.75) brightness(.97)}
-  .fw.on{transform:translateY(-18px);animation:glow 1s ease-in-out infinite}
-  #fg8l.on,#fg8r.on{transform:none}
-  #fg8l .arrow,#fg8r .arrow{display:none!important}
-  .fw .tint{opacity:0;transition:opacity .2s}
-  .fw.on .tint{opacity:.42;animation:tint 1s ease-in-out infinite}
-  .fw.on .ol{stroke:var(--glow);stroke-width:8}
-  .fw .arrow{display:none}
-  .fw.on .arrow{display:inline}
-  .bob{animation:bob .6s ease-in-out infinite alternate}
-  @keyframes glow{0%,100%{filter:drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 2px var(--glow))}
-                  50%{filter:drop-shadow(0 0 18px var(--glow)) drop-shadow(0 0 6px var(--glow))}}
-  @keyframes tint{50%{opacity:.25}}
-  @keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(4px)}}
-  .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:12px;color:var(--muted)}
-  .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+  /* Đôi bàn tay giống hình thứ 2 */
+  .hands{display:flex;justify-content:center;margin-top:4px;width:100%}
+  .hands svg{width:100%;max-width:720px;height:auto;max-height:300px;display:block;overflow:visible}
+  .fg-layer{opacity:0;transition:opacity .2s ease;pointer-events:none}
+  .fg-layer.on{opacity:1}
+  .fg-layer .halo{animation:haloPulse 1.2s ease-in-out infinite}
+  .fg-layer .badge{animation:badgeBob .8s ease-in-out infinite alternate}
+  @keyframes haloPulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:.9;transform:scale(1.04)}}
+  @keyframes badgeBob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
 
-  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:9}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:12px;color:var(--muted);margin-top:2px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
   .overlay.show{display:flex}
-  .result{background:#fff;border-radius:16px;padding:24px 28px;text-align:center;min-width:280px}
-  .result .big{font-size:44px;letter-spacing:6px}
-  .result .row{display:flex;gap:8px;justify-content:center}
+  .result{background:#fff;border-radius:18px;padding:24px;text-align:center;width:100%;max-width:340px;box-shadow:0 15px 35px rgba(0,0,0,.15)}
+  .result .big{font-size:40px;letter-spacing:4px;margin:8px 0}
+  .result .row{display:flex;gap:10px;justify-content:center;margin-top:16px}
   .tip{font-size:12px;color:var(--muted);margin:6px 0 0}
-  @media (max-width:700px){.text{font-size:24px}}
+
+  /* Responsive trên Tablet và Mobile */
+  @media (max-width: 920px) {
+    :root { --u: clamp(18px, calc((100vw - 48px) / 16.5), 54px); }
+    main { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; order: 2; }
+    .workspace { order: 1; }
+    .lgroup .pills { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); }
+    .hands svg { max-height: 220px; }
+  }
 </style>
 </head>
 <body>
@@ -113,6 +123,7 @@
   <h1>⌨️ Bé Luyện Gõ Phím</h1>
   <div class="who hidden" id="who">Xin chào <b id="hello"></b> 👋 <button class="btn ghost" id="btnChange">Đổi tên</button></div>
 </header>
+
 <section class="start" id="startScreen">
   <div class="start-card">
     <div class="logo">⌨️🙌</div>
@@ -123,40 +134,49 @@
     <button class="go" id="btnGo">GO ▶</button>
   </div>
 </section>
-<main id="app" class="hidden">
-  <section class="card">
-    <div class="lesson-bar">
-      <div id="lessons" style="display:contents"></div>
-      <div class="lesson-name" id="lessonName" style="flex-basis:100%;margin:2px 0 0"></div>
-    </div>
-    <div class="stats">
-      <span>Tiến độ <b id="sProg">0%</b></span>
-      <span>Chính xác <b id="sAcc">100%</b></span>
-      <span>Tốc độ <b id="sWpm">0</b> từ/phút</span>
-    </div>
-    <div class="text" id="text" tabindex="0"></div>
-    <div class="bottom">
-      <div class="hint" id="hint"></div>
-      <div style="display:flex;gap:8px">
-        <button class="btn ghost" id="btnRestart">↻ Làm lại</button>
-        <button class="btn ghost" id="btnSound">🔊</button>
-      </div>
-    </div>
-  </section>
 
-  <section class="card">
-    <div class="kbwrap"><div class="kb" id="kb"></div></div>
-    <div class="hands" id="hands"></div>
-    <div class="legend" id="legend"></div>
-    <p class="tip" style="text-align:center">Đặt 2 ngón trỏ lên phím <b>F</b> và <b>J</b> (có gờ nổi), mắt nhìn màn hình, không nhìn bàn phím nhé!</p>
-  </section>
+<main id="app" class="hidden">
+  <!-- Cột trái: Danh sách bài học -->
+  <aside class="sidebar">
+    <div class="sidebar-title">📚 Danh sách bài học</div>
+    <div id="lessons"></div>
+  </aside>
+
+  <!-- Cột phải: Phần đánh chữ đẩy lên sát trên + bàn phím + bàn tay -->
+  <div class="workspace">
+    <section class="card">
+      <div class="top-meta">
+        <div class="lesson-name" id="lessonName"></div>
+        <div class="stats">
+          <span>Tiến độ <b id="sProg">0%</b></span>
+          <span>Chính xác <b id="sAcc">100%</b></span>
+          <span>Tốc độ <b id="sWpm">0</b> từ/phút</span>
+        </div>
+      </div>
+      <div class="text" id="text" tabindex="0"></div>
+      <div class="bottom">
+        <div class="hint" id="hint"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" id="btnRestart">↻ Làm lại</button>
+          <button class="btn ghost" id="btnSound">🔊</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kbwrap"><div class="kb" id="kb"></div></div>
+      <div class="hands" id="hands"></div>
+      <div class="legend" id="legend"></div>
+      <p class="tip" style="text-align:center">Đặt 2 ngón trỏ lên phím <b>F</b> và <b>J</b> (có gờ nổi), mắt nhìn màn hình, không nhìn bàn phím nhé!</p>
+    </section>
+  </div>
 </main>
 
 <div class="overlay" id="overlay">
   <div class="result">
-    <h2 id="rTitle">Giỏi quá!</h2>
+    <h2 id="rTitle" style="margin:0">Giỏi quá!</h2>
     <div class="big" id="rStars">⭐⭐⭐</div>
-    <p id="rInfo"></p>
+    <p id="rInfo" style="color:var(--muted);font-size:14px"></p>
     <div class="row">
       <button class="btn ghost" id="rAgain">Làm lại</button>
       <button class="btn" id="rNext">Bài tiếp theo →</button>
@@ -166,7 +186,6 @@
 
 <script>
 // ---------- Ngón tay ----------
-// 0..3: út, áp út, giữa, trỏ (trái) | 4..7: trỏ, giữa, áp út, út (phải) | 8: ngón cái
 const FINGER_NAMES = ["ngón út trái","ngón áp út trái","ngón giữa trái","ngón trỏ trái",
                       "ngón trỏ phải","ngón giữa phải","ngón áp út phải","ngón út phải","ngón cái"];
 const FINGER_OF = {};
@@ -175,7 +194,6 @@ setF("`1qaz",0); setF("2wsx",1); setF("3edc",2); setF("45rtfgvb",3);
 setF("67yuhjnm",4); setF("8ik,",5); setF("9ol.",6); setF("0-=p[]\\;'/",7);
 FINGER_OF[" "] = 8;
 
-// Bàn phím full-size: [nhãn, độ rộng (đơn vị), ngón cho phím chức năng]
 const K = (k,w=1) => ({k, w});
 const FN = (label,w,f) => ({label, w, f, fn:true});
 const ROWS = [
@@ -228,7 +246,7 @@ function makeText(lesson){
   const pool = lesson.sentences || lesson.words;
   if (pool){ const out=[]; while(out.join(" ").length<40) out.push(rnd(pool)); return out.join(" "); }
   const keys=[...lesson.keys], focus=lesson.focus?[...lesson.focus]:null;
-  const n = keys.length===1 ? 6 : keys.length<=2 ? 7 : 8;   // bài ít phím thì ngắn hơn
+  const n = keys.length===1 ? 6 : keys.length<=2 ? 7 : 8;
   const groups=[];
   for(let i=0;i<n;i++){
     const len = keys.length===1 ? 1+Math.floor(Math.random()*3) : 2+Math.floor(Math.random()*3);
@@ -238,7 +256,6 @@ function makeText(lesson){
   return groups.join(" ");
 }
 
-// ---------- Trạng thái (chỉ trong bộ nhớ, tải lại trang là mất) ----------
 const data = {name:"", best:{}, sound:true};
 
 // ---------- Vẽ bàn phím ----------
@@ -248,7 +265,6 @@ ROWS.forEach(row=>{
   const r=document.createElement("div"); r.className="kr";
   row.forEach(item=>{
     const d=document.createElement("div");
-    // độ rộng = w*u + (w-1)*gap
     d.style.width=`calc(var(--u)*${item.w} + var(--u)*.1*${item.w-1})`;
     if(item.fn){
       d.className="k fn"; d.textContent=item.label;
@@ -257,7 +273,6 @@ ROWS.forEach(row=>{
       const f=FINGER_OF[item.k];
       d.className="k"+(HOME.has(item.k)?" home":"");
       d.innerHTML=`<span class="bar" style="background:var(--f${f})"></span>${item.k===" "?"":item.k.toUpperCase()}`;
-      if(item.k===" ") d.style.fontSize="calc(var(--u)*.22)";
       keyEls[item.k]=d;
     }
     r.appendChild(d);
@@ -265,95 +280,153 @@ ROWS.forEach(row=>{
   kbEl.appendChild(r);
 });
 
-// ---------- Vẽ 2 bàn tay (mu bàn tay, nhìn từ trên xuống) ----------
+// ---------- Vẽ 2 bàn tay giống y hình thứ 2 ----------
 function handSVG(){
-  // Tay TRÁI nhìn từ mu bàn tay, khung ~340x340. Tay phải = lật gương.
-  // [baseX, baseY, dài, nửa-rộng gốc, nửa-rộng đầu, góc]
-  const F = [
-    [84, 170, 96, 15,   12,   -16], // út
-    [124,148, 126,17.5, 14,   -6],  // áp út
-    [165,142, 140,18,   14.5, 0],   // giữa
-    [206,150, 124,17.5, 14,   8],   // trỏ
+  // Đường bao liền mạch 1 nét mềm mại, mu bàn tay đầy đặn tự nhiên như hình thứ 2
+  const handOutline = `
+    M 78,315
+    C 78,280 62,250 48,214
+    C 38,188 34,154 27,114
+    C 24,95 49,91 53,110
+    L 66,162
+    C 68,168 74,167 74,161
+    L 64,73
+    C 62,53 91,50 93,70
+    L 104,152
+    C 105,158 111,158 111,152
+    L 109,54
+    C 109,33 139,33 139,54
+    L 141,152
+    C 141,158 147,158 148,152
+    L 157,72
+    C 159,51 189,54 187,75
+    L 178,180
+    C 178,191 189,195 200,188
+    L 234,166
+    C 253,154 270,178 251,192
+    L 201,232
+    C 180,250 168,275 168,315
+    Z
+  `;
+
+  // Móng tay bo tròn mềm mại: [id, cx, cy, w, h, rot, bx, by]
+  const nails = [
+    [0,  40,  111, 14, 17, -11,  32,  65], // Út
+    [1,  79,   70, 16, 19,  -6,  75,  22], // Áp út
+    [2, 124,   53, 17, 20,   0, 124,   5], // Giữa
+    [3, 172,   72, 16, 19,   6, 177,  24], // Trỏ
+    [8, 244,  177, 19, 15, -34, 280, 149]  // Cái
   ];
-  const TH = [240,236, 104, 21, 16.5, 60]; // ngón cái
-  const shape = (L,wb,wt) =>
-    `M${-wb},34 C${-wb},${-L*.35} ${-wt-1},${-L*.7} ${-wt},${-L+wt} A${wt},${wt} 0 0 1 ${wt},${-L+wt} C${wt+1},${-L*.7} ${wb},${-L*.35} ${wb},34 Z`;
-  const nail = (L,wt,color) => {
-    const nw=wt*.72, top=-L+5, h=wt*1.5;
-    return `<path d="M${-nw},${top+h} L${-nw},${top+nw} A${nw},${nw} 0 0 1 ${nw},${top+nw} L${nw},${top+h} Q0,${top+h+4} ${-nw},${top+h} Z"
-              fill="${color}" stroke="rgba(120,60,40,.35)" stroke-width="1"/>
-            <path d="M${-nw*.45},${top+nw*.7} q0,${h*.35} ${nw*.1},${h*.6}" stroke="#fff" stroke-width="${nw*.35}" stroke-linecap="round" opacity=".55" fill="none"/>
-            <path d="M${-nw-1},${top+h+2} Q0,${top+h+8} ${nw+1},${top+h+2}" stroke="#d89a77" stroke-width="1" fill="none" opacity=".7"/>`;
+
+  // Vệt hào quang phát sáng quanh ngón: [id, x1, y1, x2, y2, sw]
+  const glows = [
+    [0,  40, 108,  60, 188, 36],
+    [1,  79,  68,  91, 178, 40],
+    [2, 124,  51, 126, 172, 42],
+    [3, 172,  70, 164, 180, 40],
+    [8, 245, 177, 190, 215, 40]
+  ];
+
+  const renderHand = (isRight) => {
+    const mapId = (baseId) => {
+      if (!isRight) return baseId === 8 ? "fg8l" : "fg" + baseId;
+      if (baseId === 8) return "fg8r";
+      return "fg" + (7 - baseId);
+    };
+    const colorVar = (baseId) => {
+      if (baseId === 8) return "var(--f8)";
+      const realId = isRight ? (7 - baseId) : baseId;
+      return `var(--f${realId})`;
+    };
+
+    return `
+      <!-- Thân bàn tay liền khối -->
+      <path d="${handOutline}" fill="url(#handGrad)" stroke="#b37250" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <!-- Đổ bóng mềm dọc viền ngoài bàn tay và cổ tay -->
+      <path d="M 81,313 C 81,278 65,248 51,212 C 41,187 37,153 30,114" fill="none" stroke="#d59470" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+      <path d="M 165,313 C 165,274 177,249 198,230 L 248,190" fill="none" stroke="#d59470" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+
+      <!-- Các nếp gấp đốt ngón tay mềm mại -->
+      <g stroke="#c48564" fill="none" stroke-linecap="round" stroke-width="1.4" opacity=".6">
+        <path d="M 40,136 q 6,-2 12,0"/>
+        <path d="M 47,158 q 7,-2 13,0"/>
+        <path d="M 74,102 q 7,-2 14,0"/>
+        <path d="M 78,132 q 8,-2 15,0"/>
+        <path d="M 117,89 q 7,-2 14,0"/>
+        <path d="M 117,124 q 7,-2 14,0"/>
+        <path d="M 164,104 q 7,-2 14,0"/>
+        <path d="M 161,134 q 7,-2 14,0"/>
+        <path d="M 213,189 q 4,5 6,11"/>
+        <!-- Gân khớp bàn tay -->
+        <path d="M 166,222 q 13,14 9,33" opacity=".45"/>
+      </g>
+
+      <!-- 4 đốm sáng khớp mu bàn tay + highlight giữa mu bàn tay giống hình thứ 2 -->
+      <g fill="#fff" opacity=".28">
+        <ellipse cx="56" cy="182" rx="10" ry="6" transform="rotate(-12 56 182)"/>
+        <ellipse cx="86" cy="174" rx="11" ry="6.5" transform="rotate(-5 86 174)"/>
+        <ellipse cx="124" cy="170" rx="12" ry="6.5"/>
+        <ellipse cx="162" cy="175" rx="11" ry="6.5" transform="rotate(6 162 175)"/>
+        <ellipse cx="116" cy="226" rx="30" ry="22" opacity=".65"/>
+      </g>
+
+      <!-- Móng tay sơn màu từng ngón -->
+      ${nails.map(([id, cx, cy, w, h, rot]) => {
+        const c = colorVar(id);
+        return `<g transform="translate(${cx},${cy}) rotate(${rot})">
+          <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${w*0.46}" fill="${c}" stroke="#784830" stroke-width="1.35"/>
+          <path d="M ${-w*0.22},${-h*0.24} L ${-w*0.22},${h*0.2}" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".58"/>
+        </g>`;
+      }).join("")}
+
+      <!-- Lớp phát sáng + vòng tròn dấu tích xanh khi ngón tay được chọn -->
+      ${glows.map(([id, x1, y1, x2, y2, sw], idx) => {
+        const domId = mapId(id);
+        const c = colorVar(id);
+        const [, , , , , , bx, by] = nails[idx];
+        return `<g class="fg-layer" id="${domId}">
+          <line class="halo" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" filter="url(#glowBlur)"/>
+          <g class="badge" transform="translate(${bx},${by})">
+            <circle r="17" fill="${c}" opacity=".35" filter="url(#softBlur)"/>
+            <circle r="13.5" fill="${c}" stroke="#fff" stroke-width="2.2"/>
+            <path d="M -5.5,0.5 L -1.5,4.5 L 6,-3.5" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>`;
+      }).join("")}
+    `;
   };
-  const creases = (L,wb) => {
-    const y1=-L*.62, y2=-L*.3, w1=wb*.55, w2=wb*.6;
-    return `<g stroke="#d6987a" fill="none" stroke-linecap="round" opacity=".75">
-      <path d="M${-w1},${y1} q${w1},-5 ${w1*2},0" stroke-width="1.3"/>
-      <path d="M${-w2},${y2-4} q${w2},-6 ${w2*2},0" stroke-width="1.3"/>
-      <path d="M${-w2*.7},${y2+1} q${w2*.7},-4 ${w2*1.4},0" stroke-width="1" opacity=".7"/>
-    </g>`;
-  };
-  const finger = (id,[x,y,L,wb,wt,a]) => {
-    const d=shape(L,wb,wt);
-    return `<g class="fw" id="${typeof id==="number"?"fg"+id:id}" style="--glow:var(--f${typeof id==="number"?id:8})">
-      <g transform="translate(${x},${y}) rotate(${a})">
-        <path class="ol" d="${d}" fill="none" stroke="#c98763" stroke-width="5" stroke-linejoin="round"/>
-        <path d="${d}" fill="url(#fskin)"/>
-        <path class="tint" d="${d}" fill="var(--glow)"/>
-        ${creases(L,wb)}
-        ${nail(L,wt,`var(--f${typeof id==="number"?id:8})`)}
-        <g class="arrow" transform="translate(0,${-L-34})"><g class="bob">
-          <circle r="17" fill="var(--glow)" stroke="#fff" stroke-width="3"/>
-          <path d="M-8,-4 L0,6 L8,-4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </g></g>
-      </g></g>`;
-  };
-  const palmD = `M64,180 C58,150 80,136 106,134 L218,137 C230,142 235,158 235,182
-                 C235,210 234,238 226,262 C219,278 215,294 215,330 L112,330
-                 C112,300 104,280 92,266 C74,244 66,212 64,180 Z`;
-  const palmOutline = `<path d="${palmD}" fill="none" stroke="#c98763" stroke-width="5" stroke-linejoin="round"/>`;
-  const palmFill = `<path d="${palmD}" fill="url(#pskin)"/>
-    <g fill="#fff" opacity=".28">
-      <ellipse cx="90" cy="168" rx="13" ry="8" transform="rotate(-16 90 168)"/>
-      <ellipse cx="126" cy="152" rx="15" ry="8" transform="rotate(-6 126 152)"/>
-      <ellipse cx="165" cy="148" rx="15" ry="8"/>
-      <ellipse cx="204" cy="154" rx="15" ry="8" transform="rotate(8 204 154)"/>
-    </g>
-    <g stroke="#e0a88a" fill="none" stroke-linecap="round" opacity=".55" stroke-width="2">
-      <path d="M118,176 q-4,40 -2,78"/><path d="M150,170 q-2,44 0,84"/><path d="M182,172 q2,42 0,82"/>
-    </g>
-    <path d="M118,300 q48,10 94,0" stroke="#dba083" stroke-width="1.4" fill="none" opacity=".6"/>`;
-  const hand = mirror => {
-    const ids = mirror ? [7,6,5,4] : [0,1,2,3];
-    return `<ellipse cx="162" cy="334" rx="118" ry="10" fill="#000" opacity=".12" filter="url(#blur)"/>
-      ${palmOutline}
-      ${finger(mirror?"fg8r":"fg8l", TH)}
-      ${F.map((f,i)=>finger(ids[i],f)).join("")}
-      ${palmFill}`;
-  };
-  return `<svg viewBox="0 -90 800 455" xmlns="http://www.w3.org/2000/svg">
+
+  return `<svg viewBox="0 -25 740 370" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="fskin" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#eaa983"/><stop offset=".22" stop-color="#f7c6a5"/>
-        <stop offset=".5" stop-color="#ffdcc5"/><stop offset=".8" stop-color="#f8c8a8"/><stop offset="1" stop-color="#e9a982"/>
+      <linearGradient id="handGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#fde0cc"/>
+        <stop offset="55%" stop-color="#f6c7ab"/>
+        <stop offset="100%" stop-color="#e8ad8b"/>
       </linearGradient>
-      <radialGradient id="pskin" cx=".5" cy=".38" r=".65">
-        <stop offset="0" stop-color="#ffe2cf"/><stop offset=".6" stop-color="#fbcfb0"/><stop offset="1" stop-color="#eeb18e"/>
-      </radialGradient>
-      <filter id="blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="glowBlur" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="11"/>
+      </filter>
+      <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="4"/>
+      </filter>
     </defs>
-    <g transform="translate(40,0)">${hand(false)}</g>
-    <g transform="translate(760,0) scale(-1,1)">${hand(true)}</g>
-    <text x="202" y="360" text-anchor="middle" font-size="15" fill="#6b7280">Tay trái</text>
-    <text x="598" y="360" text-anchor="middle" font-size="15" fill="#6b7280">Tay phải</text>
+
+    <!-- Tay trái -->
+    <g transform="translate(75, 0)">${renderHand(false)}</g>
+
+    <!-- Tay phải (đối xứng gương) -->
+    <g transform="translate(665, 0) scale(-1, 1)">${renderHand(true)}</g>
+
+    <text x="198" y="335" text-anchor="middle" font-size="14" font-weight="600" fill="#4b5563">Tay trái</text>
+    <text x="542" y="335" text-anchor="middle" font-size="14" font-weight="600" fill="#4b5563">Tay phải</text>
   </svg>`;
 }
 document.getElementById("hands").innerHTML = handSVG();
 document.getElementById("legend").innerHTML = FINGER_NAMES.map((n,i)=>`<span><i style="background:var(--f${i})"></i>${n}</span>`).join("");
 
 function highlightFinger(ch){
-  document.querySelectorAll(".fw").forEach(e=>e.classList.remove("on"));
-  document.querySelector(".hands svg").classList.toggle("focus", ch!=null);
+  document.querySelectorAll(".fg-layer").forEach(e=>e.classList.remove("on"));
   Object.values(keyEls).forEach(e=>e.classList.remove("target"));
   const hint=document.getElementById("hint");
   if(ch==null){ hint.innerHTML=""; return; }
@@ -388,8 +461,9 @@ function renderLessons(){
   el.innerHTML="";
   const groups=[...new Set(LESSONS.map(l=>l.group))];
   groups.forEach(gname=>{
-    const row=document.createElement("div"); row.className="lgroup";
-    row.innerHTML=`<span class="gname">${gname}</span>`;
+    const wrap=document.createElement("div"); wrap.className="lgroup";
+    wrap.innerHTML=`<span class="gname">${gname}</span><div class="pills"></div>`;
+    const grid=wrap.querySelector(".pills");
     LESSONS.forEach((l,i)=>{
       if(l.group!==gname) return;
       const b=document.createElement("button");
@@ -398,9 +472,9 @@ function renderLessons(){
       b.title=l.name;
       b.innerHTML=`${i+1}<small>${"★".repeat(st)}${"☆".repeat(3-st)}</small>`;
       b.onclick=()=>start(l);
-      row.appendChild(b);
+      grid.appendChild(b);
     });
-    el.appendChild(row);
+    el.appendChild(wrap);
   });
   if(cur){
     const i=LESSONS.indexOf(cur);
