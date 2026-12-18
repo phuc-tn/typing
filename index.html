@@ -52,6 +52,13 @@
       background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 5px 0 #15803d;transition:transform .08s}
   .go:active{transform:translateY(3px);box-shadow:0 2px 0 #15803d}
   .hidden{display:none!important}
+  .menu-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;cursor:pointer;
+      font:inherit;font-size:22px;font-weight:800;color:#fff;text-decoration:none;transition:transform .08s}
+  .menu-btn span{font-size:30px;line-height:1}
+  .menu-btn.mouse{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 5px 0 #1d4ed8}
+  .menu-btn.type{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 5px 0 #15803d}
+  .menu-btn:active{transform:translateY(3px)}
+  .back-link{margin-top:12px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
 
   /* Khu vực gõ chữ (đẩy lên sát trên) */
   .top-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
@@ -121,10 +128,20 @@
 <body>
 <header>
   <h1>⌨️ Bé Luyện Gõ Phím</h1>
-  <div class="who hidden" id="who">Xin chào <b id="hello"></b> 👋 <button class="btn ghost" id="btnChange">Đổi tên</button></div>
+  <div class="who hidden" id="who">Xin chào <b id="hello"></b> 👋 <button class="btn ghost" id="btnChange">Đổi tên</button> <button class="btn ghost" id="btnAppMenu">← Quay lại menu</button></div>
 </header>
 
-<section class="start" id="startScreen">
+<section class="start" id="menuScreen">
+  <div class="start-card menu-card">
+    <div class="logo">💻</div>
+    <h2>Em học Tin học</h2>
+    <p>Chọn bài em muốn luyện tập</p>
+    <a class="menu-btn mouse" href="sudungchuot.html"><span>🖱️</span>Sử dụng chuột</a>
+    <button class="menu-btn type" id="btnTyping"><span>⌨️</span>Tập gõ phím</button>
+  </div>
+</section>
+
+<section class="start hidden" id="startScreen">
   <div class="start-card">
     <div class="logo">⌨️🙌</div>
     <h2>Bé Luyện Gõ Phím</h2>
@@ -132,6 +149,7 @@
     <label for="name">Tên của bé</label>
     <input id="name" placeholder="Nhập tên…" maxlength="20" autocomplete="off">
     <button class="go" id="btnGo">GO ▶</button>
+    <button class="back-link" id="btnBackMenu">← Quay lại menu</button>
   </div>
 </section>
 
@@ -583,7 +601,21 @@ document.getElementById("btnChange").onclick=()=>{
   document.getElementById("startScreen").classList.remove("hidden");
   nameEl.focus(); nameEl.select();
 };
-nameEl.focus();
+document.getElementById("btnTyping").onclick=()=>{
+  document.getElementById("menuScreen").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+  nameEl.focus();
+};
+document.getElementById("btnAppMenu").onclick=()=>{
+  document.getElementById("overlay").classList.remove("show");
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("who").classList.add("hidden");
+  document.getElementById("menuScreen").classList.remove("hidden");
+};
+document.getElementById("btnBackMenu").onclick=()=>{
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("menuScreen").classList.remove("hidden");
+};
 </script>
 </body>
 </html>
